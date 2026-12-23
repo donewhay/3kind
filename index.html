@@ -835,6 +835,12 @@
       border: 1px solid #f59e0b;
     }
 
+    .yun-learned-tag.is-formula {
+      background: #e8f1fb;
+      color: #164e87;
+      border-color: #8cb7e3;
+    }
+
     .yun-learned-tag.hidden {
       display: none;
     }
@@ -2492,15 +2498,15 @@
       <div class="grid-3" style="margin-bottom:8px;">
         <div class="field-col">
           <label class="field-label" for="char1">① 姓氏</label>
-          <input id="char1" type="text" maxlength="1" value="" placeholder="姓" autocomplete="off" oninput="handleNameInput()" class="char-input font-serif-tc" />
+          <input id="char1" type="text" maxlength="1" value="" placeholder="姓" autocomplete="off" oninput="handleNameInput()" onchange="handleNameInput()" class="char-input font-serif-tc" />
         </div>
         <div class="field-col">
           <label class="field-label" for="char2">② 名①</label>
-          <input id="char2" type="text" maxlength="1" value="" placeholder="名" autocomplete="off" oninput="handleNameInput()" class="char-input font-serif-tc" />
+          <input id="char2" type="text" maxlength="1" value="" placeholder="名" autocomplete="off" oninput="handleNameInput()" onchange="handleNameInput()" class="char-input font-serif-tc" />
         </div>
         <div class="field-col">
           <label class="field-label" for="char3">③ 名②</label>
-          <input id="char3" type="text" maxlength="1" value="" placeholder="名" autocomplete="off" oninput="handleNameInput()" class="char-input font-serif-tc" />
+          <input id="char3" type="text" maxlength="1" value="" placeholder="名" autocomplete="off" oninput="handleNameInput()" onchange="handleNameInput()" class="char-input font-serif-tc" />
         </div>
       </div>
 
@@ -2590,7 +2596,7 @@
       <!-- 尾字自動學習「蘊」狀態提示與快捷選單 -->
       <div class="yun-helper-bar">
         <div id="yunMemoryStatus" class="yun-status-text">
-          💡 輸入姓名尾字與「蘊」後將自動學習記憶
+          💡 輸入姓名尾字將自動帶出蘊格（記憶優先，無記憶依康熙部首公式推算）
         </div>
         <div class="yun-quick-chips">
           <button type="button" class="chip-btn" onclick="applyQuickYun('火／土')">火／土</button>
@@ -3011,11 +3017,12 @@
   <!-- 輕量提示 Toast -->
   <div id="toastMsg" class="toast">提示訊息</div>
 
-  <!-- 離線萬年曆、五行派八字、北派紫微與三盤介面渲染模組 -->
+  <!-- 離線萬年曆、五行派八字、北派紫微、蘊格部首公式與三盤介面渲染模組 -->
   <script src="./calendar-engine.js"></script>
   <script src="./bazi-wuxing.js"></script>
   <script src="./ziwei-north.js"></script>
   <script src="./chart-views.js"></script>
+  <script src="./yun-formula.js?v=3"></script>
 
   <script>
 
@@ -3026,8 +3033,20 @@
     // =========================================================================
     (function setupOfflinePWA() {
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        let hadController = Boolean(navigator.serviceWorker.controller);
+        let reloadedForUpdate = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (hadController && !reloadedForUpdate) {
+            reloadedForUpdate = true;
+            window.location.reload();
+          }
+        });
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {
+          navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
+            if (reg && typeof reg.update === "function") {
+              reg.update().catch(() => {});
+            }
+          }).catch(() => {
             // 非 HTTPS 或不支援 Service Worker 的環境略過
           });
         });
@@ -3345,6 +3364,7 @@
       updateYunMemoryCountBadge();
       renderDrawerContent();
       recallYunFromLastChar(false);
+      recalculateChart();
       scheduleCloudSync(false);
       showToast(`已刪除尾字「${char}」的蘊格記憶`);
     }
@@ -3362,48 +3382,93 @@
       return "";
     }
 
+    let lastYunSource = "none"; // "memory" | "formula" | "manual" | "none"
+
+    function setBoardYunBadge(mode) {
+      const boardTag = document.getElementById("boardYunLearnedTag");
+      if (!boardTag) return;
+      boardTag.classList.remove("hidden", "is-formula");
+      if (mode === "memory") {
+        boardTag.textContent = "記憶";
+      } else if (mode === "formula") {
+        boardTag.textContent = "公式";
+        boardTag.classList.add("is-formula");
+      } else {
+        boardTag.classList.add("hidden");
+      }
+    }
+
     function recallYunFromLastChar(shouldNotify = true) {
       const lastChar = getLastNameChar();
       const statusEl = document.getElementById("yunMemoryStatus");
-      const boardTag = document.getElementById("boardYunLearnedTag");
+      const yunInput = document.getElementById("yunTextInput");
 
       if (!lastChar) {
-        statusEl.textContent = "💡 輸入姓名尾字與「蘊」後將自動學習記憶";
-        boardTag.classList.add("hidden");
+        if (lastYunSource === "formula" || lastYunSource === "memory") {
+          yunInput.value = "";
+        }
+        lastYunSource = "none";
+        statusEl.textContent = "💡 輸入姓名尾字將自動帶出蘊格（記憶優先，無記憶依康熙部首公式推算）";
+        setBoardYunBadge("none");
         return;
       }
 
+      // 1. 優先讀取本機「尾字蘊記憶」
       const map = getYunMemoryMap();
       if (Object.prototype.hasOwnProperty.call(map, lastChar) && map[lastChar]) {
         const learnedYun = map[lastChar];
-        document.getElementById("yunTextInput").value = learnedYun;
-        statusEl.textContent = `✨ 已依尾字「${lastChar}」自動帶出蘊格（${learnedYun}）`;
-        boardTag.classList.remove("hidden");
+        yunInput.value = learnedYun;
+        lastYunSource = "memory";
+        statusEl.textContent = `✨ 已依尾字「${lastChar}」記憶帶出蘊格（${learnedYun}）`;
+        setBoardYunBadge("memory");
         if (shouldNotify) {
-          showToast(`已依尾字「${lastChar}」自動帶出蘊格：${learnedYun}`);
+          showToast(`已依尾字「${lastChar}」記憶帶出蘊格：${learnedYun}`);
         }
-      } else {
-        statusEl.textContent = `📝 尾字「${lastChar}」尚未有蘊格紀錄，輸入後自動記憶`;
-        boardTag.classList.add("hidden");
+        return;
       }
+
+      // 2. 無記憶時，依《康熙字典》法定部首與拆件公式自動推算（不寫入記憶庫，手動修改後才記憶）
+      const formulaRes = (window.XuYunFormula && typeof window.XuYunFormula.lookup === "function")
+        ? window.XuYunFormula.lookup(lastChar)
+        : null;
+      if (formulaRes && formulaRes.yun) {
+        yunInput.value = formulaRes.yun;
+        lastYunSource = "formula";
+        const radHint = formulaRes.radChar ? `（${formulaRes.radChar}部）` : "";
+        statusEl.textContent = `🔮 公式推算${radHint}：尾字「${lastChar}」➔「${formulaRes.yun}」（手動修改即記憶）`;
+        setBoardYunBadge("formula");
+        if (shouldNotify) {
+          showToast(`依康熙部首公式推算「${lastChar}」蘊格：${formulaRes.yun}`);
+        }
+        return;
+      }
+
+      if (lastYunSource === "formula" || lastYunSource === "memory") {
+        yunInput.value = "";
+      }
+      lastYunSource = "none";
+      statusEl.textContent = `📝 尾字「${lastChar}」尚未有蘊格紀錄，輸入後自動記憶`;
+      setBoardYunBadge("none");
     }
 
     function handleYunInput() {
       const lastChar = getLastNameChar();
       const yunVal = document.getElementById("yunTextInput").value.trim();
       const statusEl = document.getElementById("yunMemoryStatus");
-      const boardTag = document.getElementById("boardYunLearnedTag");
 
       if (lastChar && yunVal) {
+        lastYunSource = "manual";
         saveYunMemoryForChar(lastChar, yunVal);
         statusEl.textContent = `✅ 已自動記憶：尾字「${lastChar}」➔「${yunVal}」`;
-        boardTag.classList.remove("hidden");
+        setBoardYunBadge("memory");
       } else if (!lastChar) {
+        lastYunSource = "none";
         statusEl.textContent = "💡 請輸入姓名，系統將自動記憶尾字對應的蘊格";
-        boardTag.classList.add("hidden");
+        setBoardYunBadge("none");
       } else {
+        lastYunSource = "none";
         statusEl.textContent = `📝 請輸入尾字「${lastChar}」對應的蘊格內容`;
-        boardTag.classList.add("hidden");
+        setBoardYunBadge("none");
       }
       recalculateChart();
       if (yunVal || hasActiveDraftInput()) {
@@ -3515,9 +3580,12 @@
       }
 
       const currentLastChar = getLastNameChar();
+      const currentYunVal = document.getElementById("yunTextInput").value.trim();
       if (currentLastChar !== prevLastChar) {
         prevLastChar = currentLastChar;
         recallYunFromLastChar(true);
+      } else if (currentLastChar && !currentYunVal && lastYunSource === "none") {
+        recallYunFromLastChar(false);
       }
 
       recalculateChart();
@@ -3930,6 +3998,7 @@
         window.XuChartViews.resetInteractiveSelections();
       }
       document.getElementById("yunTextInput").value = "";
+      lastYunSource = "none";
       setAllFifteenSlot5Values({});
       prevLastChar = "";
       activeRecordId = null;
@@ -4209,10 +4278,36 @@
         window.XuChartViews.resetInteractiveSelections();
       }
       document.getElementById("yunTextInput").value = target.yunText || "";
+      lastYunSource = "manual";
 
       setAllFifteenSlot5Values(target.vSlot5Values);
 
       prevLastChar = getLastNameChar();
+      const loadedYunMap = getYunMemoryMap();
+      const loadedStatusEl = document.getElementById("yunMemoryStatus");
+      if (prevLastChar && target.yunText) {
+        if (loadedYunMap[prevLastChar] === target.yunText) {
+          lastYunSource = "memory";
+          setBoardYunBadge("memory");
+          if (loadedStatusEl) loadedStatusEl.textContent = `✨ 已依尾字「${prevLastChar}」記憶帶出蘊格（${target.yunText}）`;
+        } else {
+          const fRes = (window.XuYunFormula && typeof window.XuYunFormula.lookup === "function")
+            ? window.XuYunFormula.lookup(prevLastChar)
+            : null;
+          if (fRes && fRes.yun === target.yunText) {
+            lastYunSource = "formula";
+            setBoardYunBadge("formula");
+            if (loadedStatusEl) loadedStatusEl.textContent = `🔮 公式推算${fRes.radChar ? `（${fRes.radChar}部）` : ""}：尾字「${prevLastChar}」➔「${target.yunText}」（手動修改即記憶）`;
+          } else {
+            setBoardYunBadge("none");
+          }
+        }
+      } else if (prevLastChar && !target.yunText) {
+        lastYunSource = "none";
+        recallYunFromLastChar(false);
+      } else {
+        setBoardYunBadge("none");
+      }
 
       currentStrokes = [...target.strokes];
       for (let i = 1; i <= 3; i++) {
@@ -4703,6 +4798,14 @@
     window.addEventListener("DOMContentLoaded", () => {
       initIosInstallTip();
       initVerticalSlot5Boxes();
+      ["char1", "char2", "char3"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("compositionend", () => {
+            setTimeout(() => handleNameInput(), 0);
+          });
+        }
+      });
       resetFormToBlankState();
       updateResetMemoryButtonVisibility();
       updateRecordCountBadge();
