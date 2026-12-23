@@ -2437,6 +2437,201 @@
       background: #efe6d5;
       color: #5a4e41;
     }
+
+    /* ==================== 每日穿衣指南區塊（暖宣紙雙卡） ==================== */
+    .outfit-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #faf5eb 100%);
+      border: 1.5px solid var(--border-tan);
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.9), 0 2px 6px rgba(44, 36, 29, 0.05);
+      position: relative;
+    }
+
+    .outfit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .outfit-date-pill {
+      font-size: 10px;
+      font-weight: 800;
+      color: #7a5514;
+      background: #f5ebd6;
+      border: 1px solid #dec79a;
+      border-radius: 999px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+
+    .outfit-body {
+      margin-top: 10px;
+    }
+
+    .outfit-body.hidden {
+      display: none;
+    }
+
+    .outfit-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .outfit-gender-card {
+      background: #fffdf9;
+      border: 1.3px solid #d9cab3;
+      border-radius: 12px;
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .outfit-gender-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #e5d8c3;
+    }
+
+    .outfit-gender-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .outfit-gender-seal {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid #d5c6ae;
+      background: #f5efe4;
+      color: #5a4e41;
+    }
+
+    .outfit-gender-seal.is-female {
+      background: #fbe9e7;
+      border-color: #e5b2ad;
+      color: #9e2a22;
+    }
+
+    .outfit-gender-seal.is-male {
+      background: #e6f0fa;
+      border-color: #aac7e6;
+      color: #135296;
+    }
+
+    .outfit-card-inner {
+      display: grid;
+      grid-template-columns: 0.90fr 1.10fr;
+      gap: 6px;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    /* 左側真人模特兒圖片區：無圖、離線或載入失敗時一律純白空白 */
+    .outfit-photo-box {
+      background: #ffffff;
+      border: 1px solid #e3d6c1;
+      border-radius: 9px;
+      overflow: hidden;
+      min-height: 152px;
+      padding: 3px 2px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outfit-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      background: #ffffff;
+      display: none;
+    }
+
+    .outfit-photo-img.is-loaded {
+      display: block;
+    }
+
+    /* 右側 5 階色系橫條 */
+    .outfit-tiers-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .outfit-tier-row {
+      background: #faf6ee;
+      border: 1px solid #e6dac6;
+      border-radius: 7px;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .outfit-tier-label {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #4a3f34;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .outfit-tier-row[data-tier="preferred"] .outfit-tier-label { color: #236b28; }
+    .outfit-tier-row[data-tier="secondary"] .outfit-tier-label { color: #135296; }
+    .outfit-tier-row[data-tier="normal"] .outfit-tier-label { color: #6b5b49; }
+    .outfit-tier-row[data-tier="avoid"] .outfit-tier-label { color: #9a5b00; }
+    .outfit-tier-row[data-tier="stronglyAvoid"] .outfit-tier-label { color: #9e2a22; }
+
+    .outfit-swatch-line {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .outfit-tee-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: #8c7b65;
+    }
+
+    .outfit-dots {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      flex-wrap: nowrap;
+    }
+
+    .outfit-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #f2eadc;
+      border: 1px dashed #c4b399;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .outfit-dot.has-color {
+      border-style: solid;
+      border-color: rgba(44, 36, 29, 0.22);
+    }
   </style>
 </head>
 <body>
@@ -2655,6 +2850,53 @@
               <button type="button" class="step-btn" onclick="adjustStroke(3, -1)">−</button>
               <span id="strokeVal3" class="step-val">0</span>
               <button type="button" class="step-btn" onclick="adjustStroke(3, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 每日穿衣指南（暖宣紙左右雙卡：女裝穿搭／男裝穿搭） -->
+    <section id="dailyOutfitSection" class="card outfit-card" aria-label="每日穿衣指南">
+      <div class="outfit-head">
+        <div class="section-title">
+          <span class="title-bar"></span>
+          <span>每日穿衣指南</span>
+          <span id="dailyOutfitDatePill" class="outfit-date-pill"></span>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="outfitRegenBtn" class="btn-sm" onclick="handleRegenerateDailyOutfit()">🔄 換一套</button>
+          <button type="button" id="outfitToggleBtn" class="btn-sm" onclick="toggleDailyOutfitPanel()">收合</button>
+        </div>
+      </div>
+
+      <div id="dailyOutfitBody" class="outfit-body">
+        <div class="outfit-dual-grid">
+          <!-- 左卡：女裝穿搭 -->
+          <div class="outfit-gender-card">
+            <div class="outfit-gender-head">
+              <span class="outfit-gender-title font-serif-tc">女裝穿搭</span>
+              <span class="outfit-gender-seal is-female">女</span>
+            </div>
+            <div class="outfit-card-inner">
+              <div class="outfit-photo-box">
+                <img id="outfitImgFemale" class="outfit-photo-img" alt="" decoding="async" />
+              </div>
+              <div id="outfitTiersFemale" class="outfit-tiers-col"></div>
+            </div>
+          </div>
+
+          <!-- 右卡：男裝穿搭 -->
+          <div class="outfit-gender-card">
+            <div class="outfit-gender-head">
+              <span class="outfit-gender-title font-serif-tc">男裝穿搭</span>
+              <span class="outfit-gender-seal is-male">男</span>
+            </div>
+            <div class="outfit-card-inner">
+              <div class="outfit-photo-box">
+                <img id="outfitImgMale" class="outfit-photo-img" alt="" decoding="async" />
+              </div>
+              <div id="outfitTiersMale" class="outfit-tiers-col"></div>
             </div>
           </div>
         </div>
@@ -4769,6 +5011,302 @@
     }
 
     // =========================================================================
+    // 9.8 每日穿衣指南（顏色公式預留、免費內建 5 套真人穿搭每日輪替、當日快取與離線留白）
+    // =========================================================================
+    // 預設採用 0 成本內建純白棚拍 5 套男女真人穿搭圖庫（依日期自動輪替）；若日後欲改接自建 GAS Proxy 產圖，填入網址即可自動切換
+    const OUTFIT_PROXY_URL = "";
+    const OUTFIT_GALLERY_FEMALE = [
+      "./outfit-f1.jpg",
+      "./outfit-f2.jpg",
+      "./outfit-f3.jpg",
+      "./outfit-f4.jpg",
+      "./outfit-f5.jpg"
+    ];
+    const OUTFIT_GALLERY_MALE = [
+      "./outfit-m1.jpg",
+      "./outfit-m2.jpg",
+      "./outfit-m3.jpg",
+      "./outfit-m4.jpg",
+      "./outfit-m5.jpg"
+    ];
+    const STORAGE_KEY_OUTFIT_IMG_PREFIX = "xu_sanhe_outfit_img_v1:";
+    const OUTFIT_TIER_DEFS = [
+      { key: "preferred",     label: "首選" },
+      { key: "secondary",     label: "次選" },
+      { key: "normal",        label: "一般" },
+      { key: "avoid",         label: "不建議" },
+      { key: "stronglyAvoid", label: "強烈不建議" }
+    ];
+    let isDailyOutfitCollapsed = false;
+    let isGeneratingOutfitImages = false;
+
+    // 顏色公式預留介面（目前不設定配色公式，後續接入時回傳 5 階色票陣列即可自動上色）
+    window.getDailyOutfitColorFormula = () => null;
+
+    function getLocalTodayDateKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDailyGalleryIndex(dateKey) {
+      const total = Math.min(OUTFIT_GALLERY_FEMALE.length, OUTFIT_GALLERY_MALE.length);
+      if (total <= 0) return 0;
+      const m = String(dateKey || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) {
+        const utcDays = Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+        return ((utcDays % total) + total) % total;
+      }
+      return 0;
+    }
+
+    function renderDailyOutfitColorTiers(dateKey) {
+      const formula = typeof window.getDailyOutfitColorFormula === "function"
+        ? window.getDailyOutfitColorFormula({ dateKey })
+        : null;
+
+      const teeSvg =
+        `<svg class="outfit-tee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+        `<path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3-2 2h-4L8 4z"/>` +
+        `</svg>`;
+
+      const rowsHtml = OUTFIT_TIER_DEFS.map(tier => {
+        const tierColors = formula && Array.isArray(formula[tier.key]) ? formula[tier.key] : [];
+        const dotsHtml = [0, 1, 2, 3, 4].map(i => {
+          const hex = typeof tierColors[i] === "string" && tierColors[i].trim() ? tierColors[i].trim() : "";
+          return hex
+            ? `<span class="outfit-dot has-color" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}"></span>`
+            : `<span class="outfit-dot"></span>`;
+        }).join("");
+
+        return `
+          <div class="outfit-tier-row" data-tier="${tier.key}">
+            <span class="outfit-tier-label">${tier.label}</span>
+            <div class="outfit-swatch-line">
+              ${teeSvg}
+              <div class="outfit-dots">${dotsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const fEl = document.getElementById("outfitTiersFemale");
+      const mEl = document.getElementById("outfitTiersMale");
+      if (fEl) fEl.innerHTML = rowsHtml;
+      if (mEl) mEl.innerHTML = rowsHtml;
+    }
+
+    function applyOutfitImageToSlot(imgId, src) {
+      const img = document.getElementById(imgId);
+      if (!img) return;
+      img.onload = null;
+      img.onerror = null;
+
+      if (!src || !navigator.onLine) {
+        img.classList.remove("is-loaded");
+        img.removeAttribute("src");
+        return;
+      }
+
+      img.classList.remove("is-loaded");
+      img.onload = () => {
+        if (navigator.onLine) {
+          img.classList.add("is-loaded");
+        } else {
+          img.classList.remove("is-loaded");
+          img.removeAttribute("src");
+        }
+      };
+      img.onerror = () => {
+        img.classList.remove("is-loaded");
+        img.removeAttribute("src");
+      };
+      img.src = src;
+    }
+
+    function clearDailyOutfitImagesUI() {
+      applyOutfitImageToSlot("outfitImgFemale", "");
+      applyOutfitImageToSlot("outfitImgMale", "");
+    }
+
+    function pruneOldOutfitImageCache(keepDateKey) {
+      try {
+        const keepKey = STORAGE_KEY_OUTFIT_IMG_PREFIX + keepDateKey;
+        const keysToRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(STORAGE_KEY_OUTFIT_IMG_PREFIX) && k !== keepKey) {
+            keysToRemove.push(k);
+          }
+        }
+        keysToRemove.forEach(k => localStorage.removeItem(k));
+      } catch (e) {
+        // 忽略本機儲存存取例外
+      }
+    }
+
+    function setOutfitRegenButtonLoading(loading) {
+      const btn = document.getElementById("outfitRegenBtn");
+      if (!btn) return;
+      const hasProxy = Boolean(String(OUTFIT_PROXY_URL || "").trim());
+      btn.disabled = Boolean(loading);
+      btn.textContent = loading ? "產圖中…" : (hasProxy ? "🔄 重新產圖" : "🔄 換一套");
+    }
+
+    window.generateDailyOutfitImages = async function({ dateKey, force = false } = {}) {
+      const targetDateKey = dateKey || getLocalTodayDateKey();
+      const datePill = document.getElementById("dailyOutfitDatePill");
+      if (datePill) {
+        datePill.textContent = targetDateKey.replace(/-/g, "/");
+      }
+      renderDailyOutfitColorTiers(targetDateKey);
+      pruneOldOutfitImageCache(targetDateKey);
+
+      // 離線狀態直接留白，不顯示任何圖片或替代圖示
+      if (!navigator.onLine) {
+        clearDailyOutfitImagesUI();
+        return { ok: false, reason: "offline", dateKey: targetDateKey };
+      }
+
+      const storageKey = STORAGE_KEY_OUTFIT_IMG_PREFIX + targetDateKey;
+      let cachedEntry = null;
+      try {
+        const raw = localStorage.getItem(storageKey);
+        if (raw) cachedEntry = JSON.parse(raw);
+      } catch (e) {
+        cachedEntry = null;
+      }
+
+      const proxyUrl = String(OUTFIT_PROXY_URL || "").trim();
+
+      // 模式 A：0 成本內建 5 套真人棚拍圖庫（依日期自動輪替；點「換一套」切換下一套並記住今日選擇）
+      if (!proxyUrl) {
+        const total = Math.min(OUTFIT_GALLERY_FEMALE.length, OUTFIT_GALLERY_MALE.length);
+        if (total <= 0) {
+          clearDailyOutfitImagesUI();
+          return { ok: false, reason: "empty_gallery", dateKey: targetDateKey };
+        }
+
+        if (!force && cachedEntry && (cachedEntry.femaleImage || cachedEntry.maleImage)) {
+          applyOutfitImageToSlot("outfitImgFemale", cachedEntry.femaleImage || "");
+          applyOutfitImageToSlot("outfitImgMale", cachedEntry.maleImage || "");
+          return { ok: true, cached: true, source: "gallery", dateKey: targetDateKey };
+        }
+
+        const baseIdx = getDailyGalleryIndex(targetDateKey);
+        const prevIdx = (cachedEntry && Number.isInteger(cachedEntry.variantIndex))
+          ? cachedEntry.variantIndex
+          : baseIdx;
+        const variantIndex = force ? ((prevIdx + 1) % total) : baseIdx;
+        const femaleImage = OUTFIT_GALLERY_FEMALE[variantIndex];
+        const maleImage = OUTFIT_GALLERY_MALE[variantIndex];
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({
+            dateKey: targetDateKey,
+            femaleImage,
+            maleImage,
+            variantIndex,
+            source: "gallery",
+            updatedAt: Date.now()
+          }));
+        } catch (storageErr) {
+          // 忽略本機儲存上限
+        }
+
+        applyOutfitImageToSlot("outfitImgFemale", femaleImage);
+        applyOutfitImageToSlot("outfitImgMale", maleImage);
+        if (force) {
+          showToast(`已切換今日穿搭風格（第 ${variantIndex + 1} / ${total} 套）`);
+        }
+        return { ok: true, cached: false, source: "gallery", variantIndex, dateKey: targetDateKey };
+      }
+
+      // 模式 B：已設定自建後端 Proxy 時，優先使用今日快取，否則連線後端即時代產
+      if (!force && cachedEntry && (cachedEntry.femaleImage || cachedEntry.maleImage)) {
+        applyOutfitImageToSlot("outfitImgFemale", cachedEntry.femaleImage || "");
+        applyOutfitImageToSlot("outfitImgMale", cachedEntry.maleImage || "");
+        return { ok: true, cached: true, source: "proxy", dateKey: targetDateKey };
+      }
+
+      if (isGeneratingOutfitImages) {
+        return { ok: false, reason: "busy", dateKey: targetDateKey };
+      }
+
+      isGeneratingOutfitImages = true;
+      setOutfitRegenButtonLoading(true);
+      try {
+        const sep = proxyUrl.includes("?") ? "&" : "?";
+        const reqUrl = `${proxyUrl}${sep}dateKey=${encodeURIComponent(targetDateKey)}&force=${force ? "1" : "0"}`;
+        const res = await fetch(reqUrl, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const femaleImage = data && typeof data.femaleImage === "string" ? data.femaleImage : "";
+        const maleImage = data && typeof data.maleImage === "string" ? data.maleImage : "";
+
+        if (!femaleImage && !maleImage) {
+          clearDailyOutfitImagesUI();
+          if (force) showToast("產圖服務未回傳圖片，已維持空白顯示");
+          return { ok: false, reason: "empty_response", dateKey: targetDateKey };
+        }
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({
+            dateKey: targetDateKey,
+            femaleImage,
+            maleImage,
+            source: "proxy",
+            updatedAt: Date.now()
+          }));
+        } catch (storageErr) {
+          // 若當日圖片超出 localStorage 容量仍直接顯示於當前畫面
+        }
+
+        applyOutfitImageToSlot("outfitImgFemale", femaleImage);
+        applyOutfitImageToSlot("outfitImgMale", maleImage);
+        if (force) showToast("已更新今日穿搭圖片");
+        return { ok: true, cached: false, source: "proxy", dateKey: targetDateKey };
+      } catch (err) {
+        clearDailyOutfitImagesUI();
+        if (force) showToast("產圖連線失敗，人物區維持純白空白");
+        return { ok: false, reason: "fetch_error", dateKey: targetDateKey };
+      } finally {
+        isGeneratingOutfitImages = false;
+        setOutfitRegenButtonLoading(false);
+      }
+    };
+
+    function handleRegenerateDailyOutfit() {
+      if (!navigator.onLine) {
+        clearDailyOutfitImagesUI();
+        showToast("目前為離線狀態，連網後即可檢視穿搭圖");
+        return;
+      }
+      window.generateDailyOutfitImages({ dateKey: getLocalTodayDateKey(), force: true });
+    }
+
+    function toggleDailyOutfitPanel() {
+      const body = document.getElementById("dailyOutfitBody");
+      const btn = document.getElementById("outfitToggleBtn");
+      isDailyOutfitCollapsed = !isDailyOutfitCollapsed;
+      if (body) body.classList.toggle("hidden", isDailyOutfitCollapsed);
+      if (btn) btn.textContent = isDailyOutfitCollapsed ? "展開" : "收合";
+    }
+
+    function initDailyOutfitGuide() {
+      setOutfitRegenButtonLoading(false);
+      const todayKey = getLocalTodayDateKey();
+      const datePill = document.getElementById("dailyOutfitDatePill");
+      if (datePill) {
+        datePill.textContent = todayKey.replace(/-/g, "/");
+      }
+      renderDailyOutfitColorTiers(todayKey);
+      window.generateDailyOutfitImages({ dateKey: todayKey, force: false });
+    }
+
+    // =========================================================================
     // 10. 初始化啟動（確保剛開啟與返回快取時皆維持全空起始狀態）
     // =========================================================================
     function resetFormToBlankState() {
@@ -4786,6 +5324,9 @@
       if (gEl) gEl.value = "";
       updateCalendarToggleUI("solar");
       updateGenderToggleUI("");
+      if (typeof syncBirthHourDisplay === "function") {
+        syncBirthHourDisplay();
+      }
       setAllFifteenSlot5Values({});
       prevLastChar = "";
       activeRecordId = null;
@@ -4798,6 +5339,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       initIosInstallTip();
       initVerticalSlot5Boxes();
+      initDailyOutfitGuide();
       ["char1", "char2", "char3"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
@@ -4829,12 +5371,17 @@
           resetFormToBlankState();
           handleNameInput(false);
           recallYunFromLastChar(false);
+          window.generateDailyOutfitImages({ dateKey: getLocalTodayDateKey(), force: false });
         }
       });
 
-      // 連網恢復、切出或切回前景時，自動靜默單向上傳備份（不從雲端拉取同步）
+      // 連網恢復、離線切換、切出或切回前景時同步處理備份與每日穿搭圖狀態
       window.addEventListener("online", () => {
         scheduleCloudBackup(true);
+        window.generateDailyOutfitImages({ dateKey: getLocalTodayDateKey(), force: false });
+      });
+      window.addEventListener("offline", () => {
+        clearDailyOutfitImagesUI();
       });
       document.addEventListener("visibilitychange", () => {
         if (navigator.onLine) {
