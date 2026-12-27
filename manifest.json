@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "序・三盤歲運排盤",
-  "short_name": "序・三盤排盤",
-  "description": "因勢不逆 安命不憂 虛己遊世 順天立命・姓名歲運、五行派八字、北派紫微斗數",
+  "name": "序・姓名歲運排盤",
+  "short_name": "序・姓名排盤",
+  "description": "因勢不逆 安命不憂 虛己遊世 順天立命・姓名歲運離線排盤",
   "lang": "zh-Hant",
   "start_url": "./index.html",
   "scope": "./",

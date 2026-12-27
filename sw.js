@@ -1,12 +1,8 @@
-const CACHE_PREFIX = "xu-sanhe-destiny-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v5";
+const CACHE_PREFIX = "xu-name-pure-pwa-";
+const CACHE_NAME = CACHE_PREFIX + "v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./calendar-engine.js",
-  "./bazi-wuxing.js",
-  "./ziwei-north.js",
-  "./chart-views.js",
   "./yun-formula.js",
   "./manifest.json",
   "./icon-180.png",
@@ -42,9 +38,6 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   // 跨網域請求（例如試算表、線上康熙字典）不快取、不攔截
   if (url.origin !== self.location.origin) return;
-
-  // 每日穿搭真人圖庫不寫入 Service Worker 快取（聯網顯示、離線時一律留白）
-  if (/\/outfit-[fm]\d+\.(jpg|jpeg|png|webp)$/i.test(url.pathname)) return;
 
   // 圖示等靜態圖片採快取優先（Cache-First）
   if (/\.(png|jpg|jpeg|svg|ico|webp)$/i.test(url.pathname)) {

@@ -6,10 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="序・三盤排盤" />
+  <meta name="apple-mobile-web-app-title" content="序・姓名排盤" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#f5efe4" />
-  <title>序・三盤歲運排盤（姓名・八字・紫微）</title>
+  <title>序・姓名歲運排盤</title>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
@@ -1282,1356 +1282,6 @@
       opacity: 1;
     }
 
-    /* ==================== 出生年月日／時辰／性別擴充輸入區 ==================== */
-    .birth-ext-box {
-      margin-top: 8px;
-      margin-bottom: 8px;
-      padding: 8px 9px;
-      border-radius: 12px;
-      background: #faf6ee;
-      border: 1px solid #dfd2bc;
-    }
-
-    .birth-ext-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 7px;
-    }
-
-    .cal-switch-group {
-      display: inline-flex;
-      background: #efe6d5;
-      border: 1px solid var(--border-tan);
-      border-radius: 9px;
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .cal-seg-btn {
-      border: none;
-      background: transparent;
-      color: #5a4e41;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .cal-seg-btn.active {
-      background: var(--ink-dark);
-      color: #fffdf9;
-    }
-
-    .leap-check-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #7c2d12;
-      cursor: pointer;
-    }
-
-    .leap-check-wrap.hidden {
-      display: none;
-    }
-
-    .birth-ymd-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      gap: 6px;
-      align-items: end;
-      margin-bottom: 6px;
-    }
-
-    .birth-hg-grid {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 6px;
-      align-items: end;
-    }
-
-    .birth-mini-input {
-      width: 100%;
-      height: 40px;
-      border-radius: 9px;
-      border: 1.3px solid var(--border-tan);
-      background-color: #fffdf9;
-      color: var(--ink-dark);
-      font-weight: 800;
-      font-size: 15px;
-      text-align: center;
-      padding: 0 6px;
-      outline: none;
-    }
-
-    .birth-mini-input:focus {
-      border-color: var(--accent-crimson);
-    }
-
-    .hour-select-wrap {
-      position: relative;
-      width: 100%;
-      height: 40px;
-      border-radius: 9px;
-      border: 1.3px solid var(--border-tan);
-      background-color: #fffdf9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 24px;
-    }
-
-    .hour-select-wrap:focus-within {
-      border-color: var(--accent-crimson);
-    }
-
-    .hour-select-display {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink-dark);
-      text-align: center;
-      line-height: 1;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    .hour-select-display.is-placeholder {
-      color: #6b5b49;
-    }
-
-    .hour-select-caret {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 11px;
-      color: #726556;
-      pointer-events: none;
-    }
-
-    .birth-hour-native {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-      font-size: 16px;
-      margin: 0;
-    }
-
-    .gender-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      width: 100%;
-      height: 40px;
-    }
-
-    .gender-btn {
-      width: 100%;
-      border-radius: 9px;
-      border: 1.3px solid var(--border-tan);
-      background: #fffdf9;
-      color: #5a4e41;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .gender-btn.active-m {
-      background: #e6f0fa;
-      color: #135296;
-      border-color: #6ea4db;
-    }
-
-    .gender-btn.active-f {
-      background: #fbe9e7;
-      color: #9e2a22;
-      border-color: #e08a83;
-    }
-
-    .birth-sync-note {
-      margin-top: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #6b5b49;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    /* ==================== 三盤分頁切換列 ==================== */
-    .chart-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-      padding: 4px;
-      border-radius: 14px;
-      background: #eadfce;
-      border: 1.5px solid var(--border-tan);
-    }
-
-    .chart-tab-btn {
-      border: none;
-      background: transparent;
-      color: #5a4e41;
-      font-size: 12.5px;
-      font-weight: 900;
-      padding: 8px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .chart-tab-btn.active {
-      background: linear-gradient(135deg, #2c241d 0%, #433428 100%);
-      color: #f8e3b0;
-      box-shadow: 0 2px 6px rgba(44, 36, 29, 0.22);
-    }
-
-    .board.hidden {
-      display: none;
-    }
-
-    /* ==================== 共用擴充排盤元件 ==================== */
-    .empty-chart-guide {
-      text-align: center;
-      padding: 28px 14px;
-    }
-
-    .empty-chart-icon {
-      font-size: 32px;
-      margin-bottom: 6px;
-    }
-
-    .empty-chart-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      margin-bottom: 6px;
-    }
-
-    .empty-chart-desc {
-      font-size: 12px;
-      color: #5a4e41;
-      line-height: 1.65;
-    }
-
-    .chart-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 9px;
-      margin-bottom: 9px;
-      border-bottom: 1px solid var(--border-tan);
-    }
-
-    .chart-main-label {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .chart-sub-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .year-stepper-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #f3ece0;
-      border: 1px solid #d5c6ae;
-      border-radius: 9px;
-      padding: 2px 4px;
-      flex-shrink: 0;
-    }
-
-    .year-stepper-pill button {
-      border: none;
-      background: #fffdf9;
-      color: var(--ink-dark);
-      font-size: 10px;
-      font-weight: 900;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .year-stepper-pill span {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--accent-crimson);
-      padding: 0 2px;
-      white-space: nowrap;
-    }
-
-    /* ==================== 五行派八字專屬樣式 ==================== */
-    .dm-status-banner {
-      border-radius: 11px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      border: 1.5px solid;
-    }
-
-    .dm-banner-safe {
-      background: #f2f9f2;
-      border-color: #93c997;
-      color: #1f5c24;
-    }
-
-    .dm-banner-warn {
-      background: #fff9eb;
-      border-color: #e2b857;
-      color: #7c4d00;
-    }
-
-    .dm-banner-danger {
-      background: #fef2f2;
-      border-color: #dc2626;
-      color: #991b1b;
-    }
-
-    .dm-status-title {
-      font-size: 12.5px;
-      font-weight: 900;
-      margin-bottom: 2px;
-    }
-
-    .dm-status-desc {
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.45;
-    }
-
-    .bz-grid-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .bz-group-box {
-      background: #faf6ee;
-      border: 1.2px solid #dfd2bc;
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .bz-group-fortune {
-      background: #fcf8ef;
-      border-color: #d9bd82;
-    }
-
-    .bz-group-caption {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #6b5b49;
-      margin-bottom: 6px;
-    }
-
-    .bz-pillars-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
-    .bz-pillars-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .bz-pillar {
-      background: #fffdf9;
-      border: 1px solid #dfd2bc;
-      border-radius: 10px;
-      padding: 5px 4px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .bz-pillar-day {
-      border: 1.8px solid var(--accent-crimson);
-      background: #fffaf5;
-    }
-
-    .bz-pillar-empty {
-      opacity: 0.72;
-    }
-
-    .bz-col-title {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--ink-muted);
-    }
-
-    .bz-tg-tag {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #5a4e41;
-    }
-
-    .bz-tg-dm {
-      color: var(--accent-crimson);
-      font-weight: 900;
-    }
-
-    .bz-tg-sub {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .bz-gz-box {
-      border-radius: 9px;
-      padding: 5px 2px;
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .bz-char {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .bz-el-mini {
-      font-size: 10px;
-      font-weight: 800;
-      opacity: 0.85;
-    }
-
-    .bz-section-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 5px;
-    }
-
-    .bz-sub-title {
-      font-size: 11px;
-      font-weight: 800;
-      color: #5a4e41;
-    }
-
-    .dayun-scroll {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 8px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .dayun-chip {
-      flex: 0 0 auto;
-      min-width: 62px;
-      background: #fffdf9;
-      border: 1.2px solid #d5c6ae;
-      border-radius: 10px;
-      padding: 5px 6px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .dayun-chip.active {
-      border: 2px solid var(--accent-crimson);
-      background: #fff7eb;
-      box-shadow: 0 2px 6px rgba(158, 42, 34, 0.16);
-    }
-
-    .dayun-age {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: var(--ink-muted);
-    }
-
-    .dayun-gz {
-      display: flex;
-      justify-content: center;
-      gap: 2px;
-      margin: 3px 0;
-    }
-
-    .dy-dot {
-      font-size: 13px;
-      font-weight: 900;
-      padding: 1px 4px;
-      border-radius: 5px;
-    }
-
-    .dayun-yr {
-      font-size: 9px;
-      font-weight: 700;
-      color: #7a6b5b;
-    }
-
-    .bz-hint-box {
-      background: #f7f1e6;
-      border: 1px dashed #cbbba0;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #5a4e41;
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-
-    .flow-month-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #5a4e41;
-    }
-
-    .flow-month-row select {
-      flex: 1;
-      height: 32px;
-      border-radius: 9px;
-      border: 1.2px solid var(--border-tan);
-      background: #fffdf9;
-      color: var(--ink-dark);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 0 8px;
-    }
-
-    .wx-section-head {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      margin: 10px 0 6px;
-      padding-left: 7px;
-      border-left: 3.5px solid var(--accent-crimson);
-    }
-
-    .wx-dual-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .wx-flow-box {
-      background: #faf6ee;
-      border: 1px solid #dfd2bc;
-      border-radius: 10px;
-      padding: 7px 9px;
-    }
-
-    .wx-flow-combined {
-      background: #fffaf0;
-      border: 1.3px solid #d4a84e;
-    }
-
-    .wx-flow-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      margin-bottom: 5px;
-    }
-
-    .wx-count-row {
-      display: inline-flex;
-      gap: 3px;
-    }
-
-    .wx-mini-pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 0 5px;
-      border-radius: 6px;
-      line-height: 1.5;
-    }
-
-    .wx-mini-zero {
-      background: #eee7db;
-      color: #a69987;
-      border: 1px solid #dfd5c5;
-    }
-
-    .wx-mini-hurt {
-      text-decoration: line-through;
-      box-shadow: 0 0 0 1px #dc2626;
-    }
-
-    .wx-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .wx-step-line {
-      font-size: 11px;
-      line-height: 1.45;
-      color: var(--ink-dark);
-    }
-
-    .wx-muted {
-      color: var(--ink-muted);
-    }
-
-    .wx-danger-text {
-      color: #b91c1c;
-    }
-
-    .wx-tag {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 900;
-      padding: 0 5px;
-      border-radius: 5px;
-      margin-right: 4px;
-    }
-
-    .wx-tag-combine { background: #fef3c7; color: #92400e; }
-    .wx-tag-gen     { background: #dcfce7; color: #166534; }
-    .wx-tag-bridge  { background: #dbeafe; color: #1e40af; }
-    .wx-tag-ctrl    { background: #fee2e2; color: #b91c1c; }
-    .wx-tag-safe    { background: #e7f3e8; color: #236b28; }
-    .wx-tag-none    { background: #ece4d7; color: #726556; }
-
-    .delta-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 10px;
-      font-size: 11px;
-      background: #fffdf9;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #dfd2bc;
-    }
-
-    .delta-table th {
-      background: #f1e8d9;
-      color: #5a4e41;
-      font-weight: 800;
-      padding: 6px 4px;
-      border-bottom: 1px solid #dfd2bc;
-      font-size: 10.5px;
-    }
-
-    .delta-table td {
-      padding: 5px 6px;
-      border-bottom: 1px solid #ede4d5;
-      text-align: center;
-    }
-
-    .delta-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .tg-name-cell {
-      text-align: left !important;
-      white-space: nowrap;
-    }
-
-    .delta-sym {
-      font-weight: 900;
-      font-size: 11px;
-    }
-
-    .delta-note {
-      font-size: 9.5px;
-      color: var(--ink-muted);
-    }
-
-    .delta-up .delta-sym   { color: #15803d; }
-    .delta-down .delta-sym { color: #b91c1c; }
-    .delta-flat .delta-sym { color: #726556; }
-
-    /* ==================== 北派紫微斗數專屬樣式 ==================== */
-    .zw-settings-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .zw-settings-row select {
-      width: 100%;
-      height: 30px;
-      border-radius: 8px;
-      border: 1.2px solid var(--border-tan);
-      background: #faf6ee;
-      color: var(--ink-dark);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 0 5px;
-    }
-
-    .zw-sh-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 9px;
-    }
-
-    .zw-sh-row {
-      background: #faf6ee;
-      border: 1px solid #dfd2bc;
-      border-radius: 9px;
-      padding: 5px 8px;
-    }
-
-    .zw-sh-title {
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #5a4e41;
-      margin-bottom: 3px;
-    }
-
-    .zw-sh-stem {
-      color: var(--accent-crimson);
-      margin-left: 3px;
-    }
-
-    .zw-sh-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .zw-sh-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .sh-badge,
-    .sh-dot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-style: normal;
-      font-weight: 900;
-      border-radius: 4px;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .sh-badge {
-      font-size: 10px;
-      padding: 2px 4px;
-    }
-
-    .sh-dot {
-      font-size: 8.5px;
-      padding: 1px 2.5px;
-      margin-left: 1px;
-      vertical-align: top;
-    }
-
-    .sh-lu   { background: #15803d; }
-    .sh-quan { background: #dc2626; }
-    .sh-ke   { background: #1d4ed8; }
-    .sh-ji   { background: #7e22ce; }
-
-    /* 4×4 經典方形十二宮 */
-    .zw-grid-12 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(4, minmax(96px, auto));
-      align-items: stretch;
-      gap: 3px;
-      background: #c7b69b;
-      border: 1.8px solid #3b3127;
-      border-radius: 10px;
-      padding: 3px;
-      margin-bottom: 8px;
-    }
-
-    .zw-center-box {
-      grid-column: 2 / span 2;
-      grid-row: 2 / span 2;
-      min-width: 0;
-      overflow: hidden;
-      background: linear-gradient(180deg, #fffdf8 0%, #f7efe0 100%);
-      border-radius: 6px;
-      padding: 7px 6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-    }
-
-    .zw-center-brand {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--accent-crimson);
-      letter-spacing: 1px;
-    }
-
-    .zw-center-meta {
-      font-size: 10px;
-      line-height: 1.5;
-      color: #4a3f34;
-      font-weight: 700;
-    }
-
-    .zw-center-fly-tip {
-      background: #fff3d6;
-      border: 1px solid #ddb55e;
-      border-radius: 7px;
-      padding: 4px 5px;
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #6b4300;
-      line-height: 1.35;
-    }
-
-    .zw-cell {
-      background: #fffdf9;
-      border-radius: 5px;
-      padding: 4px 3px 3px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      min-width: 0;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    .zw-cell.is-ming {
-      background: #fffaf0;
-    }
-
-    .zw-cell.is-fly-src {
-      border-color: #9e2a22;
-      background: #fff5f2;
-      box-shadow: inset 0 0 0 1px rgba(158, 42, 34, 0.25);
-    }
-
-    .zw-cell.is-fly-target {
-      border-color: #d4a33b;
-      background: #fffbeb;
-    }
-
-    .zw-stars-main {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .zw-star-major {
-      font-size: 10.5px;
-      font-weight: 900;
-      color: #8c1d18;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    .zw-star-assist {
-      font-size: 9.5px;
-      font-weight: 800;
-      color: #1e40af;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .zw-empty-palace {
-      font-size: 9.5px;
-      color: #a89985;
-      font-weight: 700;
-    }
-
-    .zw-stars-minor {
-      font-size: 8.5px;
-      color: #726556;
-      line-height: 1.2;
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
-    .zw-self-row,
-    .zw-fly-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px;
-      margin-top: 2px;
-    }
-
-    .zw-self-tag {
-      font-size: 8.5px;
-      font-weight: 900;
-      padding: 0 3px;
-      border-radius: 3px;
-      line-height: 1.3;
-    }
-
-    .zw-self-out {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-    }
-
-    .zw-self-in {
-      background: #dbeafe;
-      color: #1d4ed8;
-      border: 1px solid #93c5fd;
-    }
-
-    .zw-fly-land {
-      font-size: 8.5px;
-      font-weight: 900;
-      color: #fff;
-      padding: 0.5px 3px;
-      border-radius: 3px;
-      line-height: 1.3;
-    }
-
-    .zw-cell-foot {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2px;
-      margin-top: 3px;
-      padding-top: 2px;
-      border-top: 1px dashed #e6dac6;
-    }
-
-    .zw-foot-left,
-    .zw-foot-right {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .zw-foot-right {
-      align-items: flex-end;
-    }
-
-    .zw-gz-tag {
-      font-size: 9.5px;
-      font-weight: 900;
-      color: #5a4e41;
-    }
-
-    .zw-dx-age {
-      font-size: 8px;
-      font-weight: 700;
-      color: #8c7b65;
-    }
-
-    .zw-palace-name {
-      font-size: 10px;
-      font-weight: 900;
-      color: var(--ink-dark);
-    }
-
-    .zw-mini-flag {
-      font-size: 7.5px;
-      font-weight: 900;
-      padding: 0 2.5px;
-      border-radius: 3px;
-      margin-bottom: 1px;
-    }
-
-    .flag-laiyin { background: #9e2a22; color: #ffe9a8; }
-    .flag-shen   { background: #e0f2fe; color: #0369a1; }
-    .flag-daxian { background: #fef3c7; color: #92400e; }
-    .flag-flow   { background: #dcfce7; color: #166534; }
-
-    .zw-legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 9px;
-    }
-
-    .zw-fly-panel,
-    .zw-self-summary {
-      background: #faf6ee;
-      border: 1.2px solid #dfd2bc;
-      border-radius: 11px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-    }
-
-    .zw-fly-panel-head {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      margin-bottom: 6px;
-    }
-
-    .zw-fly-btn-bar {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
-      margin-bottom: 7px;
-    }
-
-    .zw-fly-btn {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 4px 2px;
-      border-radius: 6px;
-      border: 1px solid var(--border-tan);
-      background: #fffdf9;
-      color: #5a4e41;
-      cursor: pointer;
-    }
-
-    .zw-fly-btn.active {
-      background: var(--accent-crimson);
-      color: #fff;
-      border-color: var(--accent-crimson);
-    }
-
-    .zw-fly-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .zw-fly-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      line-height: 1.4;
-    }
-
-    .zw-fly-rel {
-      font-size: 10px;
-      color: var(--ink-muted);
-      margin-left: 3px;
-    }
-
-    .zw-clash-tag {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 900;
-      background: #fee2e2;
-      color: #b91c1c;
-      padding: 0 5px;
-      border-radius: 5px;
-      margin-left: 4px;
-    }
-
-    .zw-self-ul {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 11px;
-      line-height: 1.55;
-      color: #4a3f34;
-    }
-
-    /* ==================== 可折疊運算公式面板 ==================== */
-    .formula-details {
-      margin-top: 8px;
-      background: #f7f1e6;
-      border: 1.2px solid #d5c6ae;
-      border-radius: 11px;
-      overflow: hidden;
-    }
-
-    .formula-details summary {
-      padding: 8px 11px;
-      font-size: 11.5px;
-      font-weight: 900;
-      color: #5c3a00;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .formula-details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .formula-details[open] summary {
-      border-bottom: 1px solid #dfd2bc;
-      background: #efe5d2;
-    }
-
-    .formula-body {
-      padding: 9px 11px;
-      font-size: 11px;
-      line-height: 1.6;
-      color: #3d332a;
-    }
-
-    .formula-item {
-      margin-bottom: 8px;
-    }
-
-    .formula-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .formula-item ul {
-      margin: 4px 0 0;
-      padding-left: 16px;
-    }
-
-    .formula-item p {
-      margin: 4px 0 0;
-    }
-
-    .formula-item code {
-      background: #ece2d0;
-      padding: 0 4px;
-      border-radius: 4px;
-      font-size: 10.5px;
-      font-weight: 800;
-    }
-
-    .sihua-ref-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 5px;
-      font-size: 10.5px;
-      background: #fffdf9;
-      border: 1px solid #dfd2bc;
-    }
-
-    .sihua-ref-table th,
-    .sihua-ref-table td {
-      border: 1px solid #e6dac6;
-      padding: 3px 4px;
-      text-align: center;
-    }
-
-    .sihua-ref-table th {
-      background: #efe6d5;
-      color: #5a4e41;
-    }
-
-    /* ==================== 每日穿衣指南區塊（暖宣紙雙卡） ==================== */
-    .outfit-card {
-      background: linear-gradient(180deg, #fffdf9 0%, #faf5eb 100%);
-      border: 1.5px solid var(--border-tan);
-      box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.9), 0 2px 6px rgba(44, 36, 29, 0.05);
-      position: relative;
-    }
-
-    .outfit-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .outfit-date-pill {
-      font-size: 10px;
-      font-weight: 800;
-      color: #7a5514;
-      background: #f5ebd6;
-      border: 1px solid #dec79a;
-      border-radius: 999px;
-      padding: 1px 7px;
-      white-space: nowrap;
-    }
-
-    .outfit-body {
-      margin-top: 10px;
-    }
-
-    .outfit-body.hidden {
-      display: none;
-    }
-
-    .outfit-dual-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .outfit-gender-card {
-      background: #fffdf9;
-      border: 1.3px solid #d9cab3;
-      border-radius: 12px;
-      padding: 7px 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .outfit-gender-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 4px;
-      border-bottom: 1px dashed #e5d8c3;
-    }
-
-    .outfit-gender-title {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      letter-spacing: 0.5px;
-    }
-
-    .outfit-gender-seal {
-      font-size: 9.5px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 5px;
-      border: 1px solid #d5c6ae;
-      background: #f5efe4;
-      color: #5a4e41;
-    }
-
-    .outfit-gender-seal.is-female {
-      background: #fbe9e7;
-      border-color: #e5b2ad;
-      color: #9e2a22;
-    }
-
-    .outfit-gender-seal.is-male {
-      background: #e6f0fa;
-      border-color: #aac7e6;
-      color: #135296;
-    }
-
-    .outfit-card-inner {
-      display: grid;
-      grid-template-columns: 0.90fr 1.10fr;
-      gap: 6px;
-      align-items: stretch;
-      min-width: 0;
-    }
-
-    /* 左側真人模特兒圖片區：無圖、離線或載入失敗時一律純白空白 */
-    .outfit-photo-box {
-      background: #ffffff;
-      border: 1px solid #e3d6c1;
-      border-radius: 9px;
-      overflow: hidden;
-      min-height: 152px;
-      padding: 3px 2px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .outfit-photo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center center;
-      background: #ffffff;
-      display: none;
-    }
-
-    .outfit-photo-img.is-loaded {
-      display: block;
-    }
-
-    /* 右側 5 階色系橫條 */
-    .outfit-tiers-col {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .outfit-tier-row {
-      background: #faf6ee;
-      border: 1px solid #e6dac6;
-      border-radius: 7px;
-      padding: 3px 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .outfit-tier-label {
-      font-size: 9.5px;
-      font-weight: 900;
-      color: #4a3f34;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .outfit-tier-row[data-tier="preferred"] .outfit-tier-label { color: #236b28; }
-    .outfit-tier-row[data-tier="secondary"] .outfit-tier-label { color: #135296; }
-    .outfit-tier-row[data-tier="normal"] .outfit-tier-label { color: #6b5b49; }
-    .outfit-tier-row[data-tier="avoid"] .outfit-tier-label { color: #9a5b00; }
-    .outfit-tier-row[data-tier="stronglyAvoid"] .outfit-tier-label { color: #9e2a22; }
-
-    .outfit-swatch-line {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      min-width: 0;
-    }
-
-    .outfit-tee-icon {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      color: #8c7b65;
-    }
-
-    .outfit-dots {
-      display: flex;
-      align-items: center;
-      gap: 2.5px;
-      flex-wrap: nowrap;
-    }
-
-    .outfit-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: #f2eadc;
-      border: 1px dashed #c4b399;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-
-    .outfit-dot.has-color {
-      border-style: solid;
-      border-color: rgba(44, 36, 29, 0.22);
-    }
   </style>
 </head>
 <body>
@@ -2646,7 +1296,7 @@
     <header class="header">
       <div class="brand">
         <div class="seal-icon" style="padding:0; overflow:hidden; background:#efe6d5; border:1.5px solid #cfa855;">
-          <img src="./icon-192.png" alt="序・三盤排盤" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          <img src="./icon-192.png" alt="序・姓名排盤" style="width:100%; height:100%; object-fit:cover; display:block;" />
         </div>
         <div>
           <h1 class="brand-title">序・姓名歲運排盤</h1>
@@ -2689,8 +1339,8 @@
         <button type="button" class="chip-btn" onclick="detachActiveRecord()">退出編輯</button>
       </div>
 
-      <!-- 姓名三字 -->
-      <div class="grid-3" style="margin-bottom:8px;">
+      <!-- 姓名三字 + 出生民國年 -->
+      <div class="grid-4">
         <div class="field-col">
           <label class="field-label" for="char1">① 姓氏</label>
           <input id="char1" type="text" maxlength="1" value="" placeholder="姓" autocomplete="off" oninput="handleNameInput()" onchange="handleNameInput()" class="char-input font-serif-tc" />
@@ -2703,76 +1353,9 @@
           <label class="field-label" for="char3">③ 名②</label>
           <input id="char3" type="text" maxlength="1" value="" placeholder="名" autocomplete="off" oninput="handleNameInput()" onchange="handleNameInput()" class="char-input font-serif-tc" />
         </div>
-      </div>
-
-      <!-- 擴充生辰輸入列：國曆／農曆＋民國年／月／日＋時辰／性別（同步八字與北派紫微） -->
-      <div class="birth-ext-box">
-        <div class="birth-ext-top">
-          <div style="display:flex; align-items:center; gap:6px;">
-            <div class="cal-switch-group" role="group" aria-label="曆法切換">
-              <button type="button" id="calSolarBtn" class="cal-seg-btn active" onclick="setCalendarType('solar')">國曆</button>
-              <button type="button" id="calLunarBtn" class="cal-seg-btn" onclick="setCalendarType('lunar')">農曆</button>
-            </div>
-            <input type="hidden" id="calendarTypeInput" value="solar" />
-            <label id="birthLeapWrap" class="leap-check-wrap hidden">
-              <input type="checkbox" id="birthLeapInput" onchange="handleBirthDetailInput()" />
-              <span id="birthLeapLabel">閏月</span>
-            </label>
-          </div>
-          <span style="font-size:10px; font-weight:800; color:#8c7b65;">同步排盤：五行八字・北派紫微</span>
-        </div>
-
-        <div class="birth-ymd-grid">
-          <div class="field-col">
-            <label class="field-label" for="rocYearInput">⑩ 民國年</label>
-            <input id="rocYearInput" type="number" inputmode="numeric" value="" placeholder="年" autocomplete="off" oninput="handleBirthYearInput()" class="birth-mini-input" />
-          </div>
-          <div class="field-col">
-            <label class="field-label" for="birthMonthInput">出生月</label>
-            <input id="birthMonthInput" type="number" inputmode="numeric" min="1" max="12" value="" placeholder="月" autocomplete="off" oninput="handleBirthDetailInput()" class="birth-mini-input" />
-          </div>
-          <div class="field-col">
-            <label class="field-label" for="birthDayInput">出生日</label>
-            <input id="birthDayInput" type="number" inputmode="numeric" min="1" max="31" value="" placeholder="日" autocomplete="off" oninput="handleBirthDetailInput()" class="birth-mini-input" />
-          </div>
-        </div>
-
-        <div class="birth-hg-grid">
-          <div class="field-col">
-            <label class="field-label" for="birthHourSelect">出生時辰</label>
-            <div class="hour-select-wrap">
-              <span id="birthHourDisplay" class="hour-select-display is-placeholder">未知時辰</span>
-              <span class="hour-select-caret" aria-hidden="true">▾</span>
-              <select id="birthHourSelect" class="birth-hour-native" autocomplete="off" onchange="handleBirthDetailInput()">
-                <option value="">未知時辰</option>
-                <option value="0">早子 00-01</option>
-                <option value="1">丑時 01-03</option>
-                <option value="2">寅時 03-05</option>
-                <option value="3">卯時 05-07</option>
-                <option value="4">辰時 07-09</option>
-                <option value="5">巳時 09-11</option>
-                <option value="6">午時 11-13</option>
-                <option value="7">未時 13-15</option>
-                <option value="8">申時 15-17</option>
-                <option value="9">酉時 17-19</option>
-                <option value="10">戌時 19-21</option>
-                <option value="11">亥時 21-23</option>
-                <option value="12">晚子 23-24</option>
-              </select>
-            </div>
-          </div>
-          <div class="field-col">
-            <label class="field-label">性別</label>
-            <div class="gender-switch">
-              <button type="button" id="genderBtnM" class="gender-btn" onclick="toggleGender('M')">男</button>
-              <button type="button" id="genderBtnF" class="gender-btn" onclick="toggleGender('F')">女</button>
-            </div>
-            <input type="hidden" id="genderInput" value="" />
-          </div>
-        </div>
-
-        <div id="birthDateSyncPreview" class="birth-sync-note">
-          輸入民國年／月／日可同步排盤（八字・紫微）
+        <div class="field-col">
+          <label class="field-label" for="rocYearInput">⑩ 民國年</label>
+          <input id="rocYearInput" type="number" inputmode="numeric" value="" placeholder="年" autocomplete="off" oninput="handleBirthYearInput()" class="char-input" style="font-size:18px;" />
         </div>
       </div>
 
@@ -2855,60 +1438,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 2.5 每日穿衣指南（暖宣紙左右雙卡：女裝穿搭／男裝穿搭） -->
-    <section id="dailyOutfitSection" class="card outfit-card" aria-label="每日穿衣指南">
-      <div class="outfit-head">
-        <div class="section-title">
-          <span class="title-bar"></span>
-          <span>每日穿衣指南</span>
-          <span id="dailyOutfitDatePill" class="outfit-date-pill"></span>
-        </div>
-        <div class="btn-group">
-          <button type="button" id="outfitRegenBtn" class="btn-sm" onclick="handleRegenerateDailyOutfit()">🔄 換一套</button>
-          <button type="button" id="outfitToggleBtn" class="btn-sm" onclick="toggleDailyOutfitPanel()">收合</button>
-        </div>
-      </div>
-
-      <div id="dailyOutfitBody" class="outfit-body">
-        <div class="outfit-dual-grid">
-          <!-- 左卡：女裝穿搭 -->
-          <div class="outfit-gender-card">
-            <div class="outfit-gender-head">
-              <span class="outfit-gender-title font-serif-tc">女裝穿搭</span>
-              <span class="outfit-gender-seal is-female">女</span>
-            </div>
-            <div class="outfit-card-inner">
-              <div class="outfit-photo-box">
-                <img id="outfitImgFemale" class="outfit-photo-img" alt="" decoding="async" />
-              </div>
-              <div id="outfitTiersFemale" class="outfit-tiers-col"></div>
-            </div>
-          </div>
-
-          <!-- 右卡：男裝穿搭 -->
-          <div class="outfit-gender-card">
-            <div class="outfit-gender-head">
-              <span class="outfit-gender-title font-serif-tc">男裝穿搭</span>
-              <span class="outfit-gender-seal is-male">男</span>
-            </div>
-            <div class="outfit-card-inner">
-              <div class="outfit-photo-box">
-                <img id="outfitImgMale" class="outfit-photo-img" alt="" decoding="async" />
-              </div>
-              <div id="outfitTiersMale" class="outfit-tiers-col"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 三盤分頁切換列：姓名歲運 ｜ 五行八字 ｜ 北派紫微 -->
-    <nav class="chart-tabs" role="tablist" aria-label="命盤切換">
-      <button type="button" id="chartTabName" class="chart-tab-btn active" role="tab" onclick="window.XuChartViews && window.XuChartViews.switchChartTab('name')">🏷️ 姓名歲運</button>
-      <button type="button" id="chartTabBazi" class="chart-tab-btn" role="tab" onclick="window.XuChartViews && window.XuChartViews.switchChartTab('bazi')">☯️ 五行八字</button>
-      <button type="button" id="chartTabZiwei" class="chart-tab-btn" role="tab" onclick="window.XuChartViews && window.XuChartViews.switchChartTab('ziwei')">✨ 北派紫微</button>
-    </nav>
 
     <!-- 3. 主排盤區（姓名歲運） -->
     <main id="nameBoardSection" class="board">
@@ -3204,16 +1733,6 @@
         <span>尾數：12木 34火 56土 78金 90水</span>
       </div>
     </main>
-
-    <!-- 3B. 五行派八字排盤區 -->
-    <section id="baziBoardSection" class="board hidden" aria-label="五行派八字排盤">
-      <div id="baziBoardContent"></div>
-    </section>
-
-    <!-- 3C. 北派紫微斗數排盤區 -->
-    <section id="ziweiBoardSection" class="board hidden" aria-label="北派紫微斗數排盤">
-      <div id="ziweiBoardContent"></div>
-    </section>
   </div>
 
   <!-- 命例與「蘊格學習記憶」抽屜 Modal -->
@@ -3259,11 +1778,7 @@
   <!-- 輕量提示 Toast -->
   <div id="toastMsg" class="toast">提示訊息</div>
 
-  <!-- 離線萬年曆、五行派八字、北派紫微、蘊格部首公式與三盤介面渲染模組 -->
-  <script src="./calendar-engine.js"></script>
-  <script src="./bazi-wuxing.js"></script>
-  <script src="./ziwei-north.js"></script>
-  <script src="./chart-views.js"></script>
+  <!-- 蘊格康熙部首自動推算模組 -->
   <script src="./yun-formula.js?v=5"></script>
 
   <script>
@@ -3295,7 +1810,7 @@
       }
     })();
 
-    const STORAGE_KEY_IOS_TIP_DISMISSED = "xu_sanhe_ios_tip_dismissed_v1";
+    const STORAGE_KEY_IOS_TIP_DISMISSED = "xu_name_pure_ios_tip_dismissed_v1";
     function initIosInstallTip() {
       const tipEl = document.getElementById("iosInstallTip");
       if (!tipEl) return;
@@ -3415,7 +1930,7 @@
     // 4. 儲存鍵值與核心狀態（自動偵測系統當今民國年，2026 = 民國115年）
     // =========================================================================
     // 獨立版命例隔離儲存；「尾字蘊記憶」與「康熙筆畫訂正」沿用原鍵名並持續單向備份至原 Google 試算表
-    const STORAGE_KEY_RECORDS = "xu_sanhe_saved_records_v1";
+    const STORAGE_KEY_RECORDS = "xu_name_pure_saved_records_v1";
     const STORAGE_KEY_CUSTOM_STROKES = "kangxi_custom_strokes_v1";
     const STORAGE_KEY_YUN_MEMORY = "name_destiny_yun_memory_v1";
 
@@ -3837,59 +2352,6 @@
     }
 
     function handleBirthYearInput() {
-      if (window.XuChartViews) {
-        window.XuChartViews.resetInteractiveSelections();
-      }
-      recalculateChart();
-      if (hasActiveDraftInput()) {
-        scheduleCloudBackup(false);
-      }
-    }
-
-    function updateCalendarToggleUI(calType) {
-      const solarBtn = document.getElementById("calSolarBtn");
-      const lunarBtn = document.getElementById("calLunarBtn");
-      if (solarBtn) solarBtn.classList.toggle("active", calType !== "lunar");
-      if (lunarBtn) lunarBtn.classList.toggle("active", calType === "lunar");
-    }
-
-    function setCalendarType(calType) {
-      const hidden = document.getElementById("calendarTypeInput");
-      if (hidden) hidden.value = calType === "lunar" ? "lunar" : "solar";
-      updateCalendarToggleUI(calType);
-      handleBirthDetailInput();
-    }
-
-    function updateGenderToggleUI(gender) {
-      const btnM = document.getElementById("genderBtnM");
-      const btnF = document.getElementById("genderBtnF");
-      if (btnM) btnM.className = "gender-btn" + (gender === "M" ? " active-m" : "");
-      if (btnF) btnF.className = "gender-btn" + (gender === "F" ? " active-f" : "");
-    }
-
-    function toggleGender(val) {
-      const hidden = document.getElementById("genderInput");
-      if (!hidden) return;
-      const nextVal = hidden.value === val ? "" : val;
-      hidden.value = nextVal;
-      updateGenderToggleUI(nextVal);
-      handleBirthDetailInput();
-    }
-
-    function syncBirthHourDisplay() {
-      const sel = document.getElementById("birthHourSelect");
-      const disp = document.getElementById("birthHourDisplay");
-      if (!sel || !disp) return;
-      const opt = sel.options[sel.selectedIndex];
-      disp.textContent = opt ? opt.textContent : "未知時辰";
-      disp.classList.toggle("is-placeholder", !sel.value);
-    }
-
-    function handleBirthDetailInput() {
-      syncBirthHourDisplay();
-      if (window.XuChartViews) {
-        window.XuChartViews.resetInteractiveSelections();
-      }
       recalculateChart();
       if (hasActiveDraftInput()) {
         scheduleCloudBackup(false);
@@ -4209,11 +2671,6 @@
 
       // 依目前年齡自動高亮現行大運宮位與轉運倒數提示
       updateActiveFortuneHighlight(nominalAge, palaceInfoMap, hasName);
-
-      // 同步更新五行派八字與北派紫微斗數排盤
-      if (window.XuChartViews) {
-        window.XuChartViews.refreshAllExtendedCharts();
-      }
     }
 
     function clearInputs() {
@@ -4221,24 +2678,6 @@
       document.getElementById("char2").value = "";
       document.getElementById("char3").value = "";
       document.getElementById("rocYearInput").value = "";
-      const mEl = document.getElementById("birthMonthInput");
-      const dEl = document.getElementById("birthDayInput");
-      const hEl = document.getElementById("birthHourSelect");
-      const lEl = document.getElementById("birthLeapInput");
-      const calEl = document.getElementById("calendarTypeInput");
-      const gEl = document.getElementById("genderInput");
-      if (mEl) mEl.value = "";
-      if (dEl) dEl.value = "";
-      if (hEl) hEl.value = "";
-      if (lEl) lEl.checked = false;
-      if (calEl) calEl.value = "solar";
-      if (gEl) gEl.value = "";
-      updateCalendarToggleUI("solar");
-      updateGenderToggleUI("");
-      syncBirthHourDisplay();
-      if (window.XuChartViews) {
-        window.XuChartViews.resetInteractiveSelections();
-      }
       document.getElementById("yunTextInput").value = "";
       lastYunSource = "none";
       setAllFifteenSlot5Values({});
@@ -4247,7 +2686,7 @@
       updateEditingRecordUI();
       handleNameInput(false);
       recallYunFromLastChar(false);
-      showToast("已清空姓名、生辰年月日、蘊格與所有留空選填格");
+      showToast("已清空姓名、出生民國年、蘊格與所有留空選填格");
     }
 
     function toggleInputPanel() {
@@ -4323,12 +2762,6 @@
         c1, c2, c3, fullName,
         strokes: [...currentStrokes],
         rocYear: document.getElementById("rocYearInput").value,
-        calendarType: (document.getElementById("calendarTypeInput") && document.getElementById("calendarTypeInput").value) || "solar",
-        birthMonth: (document.getElementById("birthMonthInput") && document.getElementById("birthMonthInput").value.trim()) || "",
-        birthDay: (document.getElementById("birthDayInput") && document.getElementById("birthDayInput").value.trim()) || "",
-        isLeapMonth: Boolean(document.getElementById("birthLeapInput") && document.getElementById("birthLeapInput").checked),
-        birthHour: (document.getElementById("birthHourSelect") && document.getElementById("birthHourSelect").value) || "",
-        gender: (document.getElementById("genderInput") && document.getElementById("genderInput").value) || "",
         yunText: document.getElementById("yunTextInput").value.trim(),
         vSlot5Values: getAllFifteenSlot5Values()
       };
@@ -4350,12 +2783,6 @@
         c3: fields.c3,
         strokes: fields.strokes,
         rocYear: fields.rocYear,
-        calendarType: fields.calendarType,
-        birthMonth: fields.birthMonth,
-        birthDay: fields.birthDay,
-        isLeapMonth: fields.isLeapMonth,
-        birthHour: fields.birthHour,
-        gender: fields.gender,
         yunText: fields.yunText,
         vSlot5Values: fields.vSlot5Values,
         createdAt: new Date().toLocaleDateString("zh-TW")
@@ -4388,12 +2815,6 @@
         c3: fields.c3,
         strokes: fields.strokes,
         rocYear: fields.rocYear,
-        calendarType: fields.calendarType,
-        birthMonth: fields.birthMonth,
-        birthDay: fields.birthDay,
-        isLeapMonth: fields.isLeapMonth,
-        birthHour: fields.birthHour,
-        gender: fields.gender,
         yunText: fields.yunText,
         vSlot5Values: fields.vSlot5Values,
         updatedAt: new Date().toLocaleDateString("zh-TW")
@@ -4500,25 +2921,6 @@
       document.getElementById("char2").value = target.c2;
       document.getElementById("char3").value = target.c3;
       document.getElementById("rocYearInput").value = target.rocYear || "";
-      const calType = target.calendarType === "lunar" ? "lunar" : "solar";
-      const calEl = document.getElementById("calendarTypeInput");
-      const mEl = document.getElementById("birthMonthInput");
-      const dEl = document.getElementById("birthDayInput");
-      const lEl = document.getElementById("birthLeapInput");
-      const hEl = document.getElementById("birthHourSelect");
-      const gEl = document.getElementById("genderInput");
-      if (calEl) calEl.value = calType;
-      if (mEl) mEl.value = target.birthMonth || "";
-      if (dEl) dEl.value = target.birthDay || "";
-      if (lEl) lEl.checked = Boolean(target.isLeapMonth);
-      if (hEl) hEl.value = target.birthHour !== undefined && target.birthHour !== null ? String(target.birthHour) : "";
-      if (gEl) gEl.value = target.gender || "";
-      updateCalendarToggleUI(calType);
-      updateGenderToggleUI(target.gender || "");
-      syncBirthHourDisplay();
-      if (window.XuChartViews) {
-        window.XuChartViews.resetInteractiveSelections();
-      }
       document.getElementById("yunTextInput").value = target.yunText || "";
       lastYunSource = "manual";
 
@@ -4637,19 +3039,8 @@
         container.innerHTML = list.map(item => {
           const isEditing = item.id === activeRecordId;
           const safeName = escapeHtml(`${item.c1 || ""}${item.c2 || ""}${item.c3 || ""}`);
-          const calTag = item.calendarType === "lunar" ? "農曆" : "";
-          const mdPart = (item.birthMonth && item.birthDay)
-            ? ` ${item.isLeapMonth ? "閏" : ""}${escapeHtml(item.birthMonth)}/${escapeHtml(item.birthDay)}`
-            : "";
-          const hourOpt = (item.birthHour !== undefined && item.birthHour !== "" && window.XuCalendar)
-            ? window.XuCalendar.HOUR_OPTIONS.find(h => h.code === String(item.birthHour))
-            : null;
-          const extraTag = [
-            hourOpt ? hourOpt.shortLabel : "",
-            item.gender === "M" ? "男" : (item.gender === "F" ? "女" : "")
-          ].filter(Boolean).join("・");
           const safeRocYear = item.rocYear
-            ? `${calTag}民 ${escapeHtml(item.rocYear)} 年${mdPart}${extraTag ? "・" + escapeHtml(extraTag) : ""}`
+            ? `民國 ${escapeHtml(item.rocYear)} 年生`
             : "未填出生年";
           const safeYun = escapeHtml(item.yunText || "—");
           const safeStrokes = Array.isArray(item.strokes) ? item.strokes.map(n => Number(n) || 0) : [0, 0, 0];
@@ -4721,7 +3112,7 @@
         const y = now.getFullYear();
         const m = String(now.getMonth() + 1).padStart(2, "0");
         const d = String(now.getDate()).padStart(2, "0");
-        const filename = `序三盤資料備份_${y}${m}${d}.json`;
+        const filename = `序姓名資料備份_${y}${m}${d}.json`;
 
         const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
         const url = URL.createObjectURL(blob);
@@ -4811,8 +3202,8 @@
     //     （連網時自動防洗版單向上傳目前輸入內容、命例、尾字蘊與筆畫訂正，絕不從雲端拉取同步）
     // =========================================================================
     const CLOUD_SYNC_URL = "https://script.google.com/macros/s/AKfycbyo_1hoGK68eJDV87Qtv4ZVI4tJ8wR59oqGhmhEhI1ZsbR4qhOYYC3Gha9NQzwgY_cNLg/exec";
-    const STORAGE_KEY_DEVICE_ID = "xu_sanhe_device_id_v1";
-    const STORAGE_KEY_LAST_BACKUP_HASH = "xu_sanhe_last_oneway_backup_hash_v1";
+    const STORAGE_KEY_DEVICE_ID = "xu_name_pure_device_id_v1";
+    const STORAGE_KEY_LAST_BACKUP_HASH = "xu_name_pure_last_oneway_backup_hash_v1";
     let cloudBackupDebounceTimer = null;
     const draftIdCache = {};
 
@@ -4849,20 +3240,14 @@
       const c3 = char3El.value.trim();
       const fullName = `${c1}${c2}${c3}`;
       const rocYear = rocEl.value.trim();
-      const calendarType = (document.getElementById("calendarTypeInput") && document.getElementById("calendarTypeInput").value) || "solar";
-      const birthMonth = (document.getElementById("birthMonthInput") && document.getElementById("birthMonthInput").value.trim()) || "";
-      const birthDay = (document.getElementById("birthDayInput") && document.getElementById("birthDayInput").value.trim()) || "";
-      const isLeapMonth = Boolean(document.getElementById("birthLeapInput") && document.getElementById("birthLeapInput").checked);
-      const birthHour = (document.getElementById("birthHourSelect") && document.getElementById("birthHourSelect").value) || "";
-      const gender = (document.getElementById("genderInput") && document.getElementById("genderInput").value) || "";
       const yunText = yunEl.value.trim();
       const vSlot5Values = getAllFifteenSlot5Values();
 
-      if (!fullName && !rocYear && !birthMonth && !birthDay && !birthHour && !gender && !yunText && !hasAnySlot5Value(vSlot5Values)) {
+      if (!fullName && !rocYear && !yunText && !hasAnySlot5Value(vSlot5Values)) {
         return null;
       }
 
-      const key = `${fullName}|${rocYear}|${birthMonth}|${birthDay}|${birthHour}|${gender}`;
+      const key = `${fullName}|${rocYear}`;
       if (!draftIdCache[key]) {
         draftIdCache[key] = `draft_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
       }
@@ -4874,12 +3259,6 @@
         c3,
         strokes: [...currentStrokes],
         rocYear,
-        calendarType,
-        birthMonth,
-        birthDay,
-        isLeapMonth,
-        birthHour,
-        gender,
         yunText,
         vSlot5Values,
         createdAt: new Date().toLocaleDateString("zh-TW"),
@@ -4896,15 +3275,11 @@
       const mergedRecords = [...savedRecords];
       const draft = getCurrentDraftSnapshot();
 
-      if (draft && (draft.c1 || draft.c2 || draft.c3 || draft.rocYear || draft.birthMonth || draft.birthDay || draft.yunText)) {
+      if (draft && (draft.c1 || draft.c2 || draft.c3 || draft.rocYear || draft.yunText)) {
         const draftName = `${draft.c1}${draft.c2}${draft.c3}`;
         const alreadyExactMatch = savedRecords.some(r =>
           `${r.c1 || ""}${r.c2 || ""}${r.c3 || ""}` === draftName &&
           String(r.rocYear || "") === String(draft.rocYear || "") &&
-          String(r.birthMonth || "") === String(draft.birthMonth || "") &&
-          String(r.birthDay || "") === String(draft.birthDay || "") &&
-          String(r.birthHour || "") === String(draft.birthHour || "") &&
-          String(r.gender || "") === String(draft.gender || "") &&
           String(r.yunText || "") === String(draft.yunText || "") &&
           JSON.stringify(r.strokes || []) === JSON.stringify(draft.strokes) &&
           JSON.stringify(r.vSlot5Values || {}) === JSON.stringify(draft.vSlot5Values)
@@ -4957,12 +3332,6 @@
         r: payload.records.map(r => ({
           n: `${r.c1 || ""}${r.c2 || ""}${r.c3 || ""}`,
           y: r.rocYear || "",
-          m: r.birthMonth || "",
-          d: r.birthDay || "",
-          h: r.birthHour || "",
-          g: r.gender || "",
-          ct: r.calendarType || "solar",
-          lp: Boolean(r.isLeapMonth),
           u: r.yunText || "",
           k: r.strokes || [],
           v: r.vSlot5Values || {}
@@ -4970,12 +3339,6 @@
         c: payload.currentInput ? {
           n: `${payload.currentInput.c1}${payload.currentInput.c2}${payload.currentInput.c3}`,
           y: payload.currentInput.rocYear,
-          m: payload.currentInput.birthMonth || "",
-          d: payload.currentInput.birthDay || "",
-          h: payload.currentInput.birthHour || "",
-          g: payload.currentInput.gender || "",
-          ct: payload.currentInput.calendarType || "solar",
-          lp: Boolean(payload.currentInput.isLeapMonth),
           u: payload.currentInput.yunText,
           k: payload.currentInput.strokes,
           v: payload.currentInput.vSlot5Values
@@ -5011,335 +3374,22 @@
     }
 
     // =========================================================================
-    // 9.8 每日穿衣指南（顏色公式預留、免費內建 5 套真人穿搭每日輪替、當日快取與離線留白）
-    // =========================================================================
-    // 預設採用 0 成本內建純白棚拍 5 套男女真人穿搭圖庫（依日期自動輪替）；若日後欲改接自建 GAS Proxy 產圖，填入網址即可自動切換
-    const OUTFIT_PROXY_URL = "";
-    const OUTFIT_GALLERY_FEMALE = [
-      "./outfit-f1.jpg",
-      "./outfit-f2.jpg",
-      "./outfit-f3.jpg",
-      "./outfit-f4.jpg",
-      "./outfit-f5.jpg"
-    ];
-    const OUTFIT_GALLERY_MALE = [
-      "./outfit-m1.jpg",
-      "./outfit-m2.jpg",
-      "./outfit-m3.jpg",
-      "./outfit-m4.jpg",
-      "./outfit-m5.jpg"
-    ];
-    const STORAGE_KEY_OUTFIT_IMG_PREFIX = "xu_sanhe_outfit_img_v1:";
-    const OUTFIT_TIER_DEFS = [
-      { key: "preferred",     label: "首選" },
-      { key: "secondary",     label: "次選" },
-      { key: "normal",        label: "一般" },
-      { key: "avoid",         label: "不建議" },
-      { key: "stronglyAvoid", label: "強烈不建議" }
-    ];
-    let isDailyOutfitCollapsed = false;
-    let isGeneratingOutfitImages = false;
-
-    // 顏色公式預留介面（目前不設定配色公式，後續接入時回傳 5 階色票陣列即可自動上色）
-    window.getDailyOutfitColorFormula = () => null;
-
-    function getLocalTodayDateKey() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function getDailyGalleryIndex(dateKey) {
-      const total = Math.min(OUTFIT_GALLERY_FEMALE.length, OUTFIT_GALLERY_MALE.length);
-      if (total <= 0) return 0;
-      const m = String(dateKey || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (m) {
-        const utcDays = Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
-        return ((utcDays % total) + total) % total;
-      }
-      return 0;
-    }
-
-    function renderDailyOutfitColorTiers(dateKey) {
-      const formula = typeof window.getDailyOutfitColorFormula === "function"
-        ? window.getDailyOutfitColorFormula({ dateKey })
-        : null;
-
-      const teeSvg =
-        `<svg class="outfit-tee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
-        `<path d="M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3-2 2h-4L8 4z"/>` +
-        `</svg>`;
-
-      const rowsHtml = OUTFIT_TIER_DEFS.map(tier => {
-        const tierColors = formula && Array.isArray(formula[tier.key]) ? formula[tier.key] : [];
-        const dotsHtml = [0, 1, 2, 3, 4].map(i => {
-          const hex = typeof tierColors[i] === "string" && tierColors[i].trim() ? tierColors[i].trim() : "";
-          return hex
-            ? `<span class="outfit-dot has-color" style="background:${escapeHtml(hex)};" title="${escapeHtml(hex)}"></span>`
-            : `<span class="outfit-dot"></span>`;
-        }).join("");
-
-        return `
-          <div class="outfit-tier-row" data-tier="${tier.key}">
-            <span class="outfit-tier-label">${tier.label}</span>
-            <div class="outfit-swatch-line">
-              ${teeSvg}
-              <div class="outfit-dots">${dotsHtml}</div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const fEl = document.getElementById("outfitTiersFemale");
-      const mEl = document.getElementById("outfitTiersMale");
-      if (fEl) fEl.innerHTML = rowsHtml;
-      if (mEl) mEl.innerHTML = rowsHtml;
-    }
-
-    function applyOutfitImageToSlot(imgId, src) {
-      const img = document.getElementById(imgId);
-      if (!img) return;
-      img.onload = null;
-      img.onerror = null;
-
-      if (!src || !navigator.onLine) {
-        img.classList.remove("is-loaded");
-        img.removeAttribute("src");
-        return;
-      }
-
-      img.classList.remove("is-loaded");
-      img.onload = () => {
-        if (navigator.onLine) {
-          img.classList.add("is-loaded");
-        } else {
-          img.classList.remove("is-loaded");
-          img.removeAttribute("src");
-        }
-      };
-      img.onerror = () => {
-        img.classList.remove("is-loaded");
-        img.removeAttribute("src");
-      };
-      img.src = src;
-    }
-
-    function clearDailyOutfitImagesUI() {
-      applyOutfitImageToSlot("outfitImgFemale", "");
-      applyOutfitImageToSlot("outfitImgMale", "");
-    }
-
-    function pruneOldOutfitImageCache(keepDateKey) {
-      try {
-        const keepKey = STORAGE_KEY_OUTFIT_IMG_PREFIX + keepDateKey;
-        const keysToRemove = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith(STORAGE_KEY_OUTFIT_IMG_PREFIX) && k !== keepKey) {
-            keysToRemove.push(k);
-          }
-        }
-        keysToRemove.forEach(k => localStorage.removeItem(k));
-      } catch (e) {
-        // 忽略本機儲存存取例外
-      }
-    }
-
-    function setOutfitRegenButtonLoading(loading) {
-      const btn = document.getElementById("outfitRegenBtn");
-      if (!btn) return;
-      const hasProxy = Boolean(String(OUTFIT_PROXY_URL || "").trim());
-      btn.disabled = Boolean(loading);
-      btn.textContent = loading ? "產圖中…" : (hasProxy ? "🔄 重新產圖" : "🔄 換一套");
-    }
-
-    window.generateDailyOutfitImages = async function({ dateKey, force = false } = {}) {
-      const targetDateKey = dateKey || getLocalTodayDateKey();
-      const datePill = document.getElementById("dailyOutfitDatePill");
-      if (datePill) {
-        datePill.textContent = targetDateKey.replace(/-/g, "/");
-      }
-      renderDailyOutfitColorTiers(targetDateKey);
-      pruneOldOutfitImageCache(targetDateKey);
-
-      // 離線狀態直接留白，不顯示任何圖片或替代圖示
-      if (!navigator.onLine) {
-        clearDailyOutfitImagesUI();
-        return { ok: false, reason: "offline", dateKey: targetDateKey };
-      }
-
-      const storageKey = STORAGE_KEY_OUTFIT_IMG_PREFIX + targetDateKey;
-      let cachedEntry = null;
-      try {
-        const raw = localStorage.getItem(storageKey);
-        if (raw) cachedEntry = JSON.parse(raw);
-      } catch (e) {
-        cachedEntry = null;
-      }
-
-      const proxyUrl = String(OUTFIT_PROXY_URL || "").trim();
-
-      // 模式 A：0 成本內建 5 套真人棚拍圖庫（依日期自動輪替；點「換一套」切換下一套並記住今日選擇）
-      if (!proxyUrl) {
-        const total = Math.min(OUTFIT_GALLERY_FEMALE.length, OUTFIT_GALLERY_MALE.length);
-        if (total <= 0) {
-          clearDailyOutfitImagesUI();
-          return { ok: false, reason: "empty_gallery", dateKey: targetDateKey };
-        }
-
-        if (!force && cachedEntry && (cachedEntry.femaleImage || cachedEntry.maleImage)) {
-          applyOutfitImageToSlot("outfitImgFemale", cachedEntry.femaleImage || "");
-          applyOutfitImageToSlot("outfitImgMale", cachedEntry.maleImage || "");
-          return { ok: true, cached: true, source: "gallery", dateKey: targetDateKey };
-        }
-
-        const baseIdx = getDailyGalleryIndex(targetDateKey);
-        const prevIdx = (cachedEntry && Number.isInteger(cachedEntry.variantIndex))
-          ? cachedEntry.variantIndex
-          : baseIdx;
-        const variantIndex = force ? ((prevIdx + 1) % total) : baseIdx;
-        const femaleImage = OUTFIT_GALLERY_FEMALE[variantIndex];
-        const maleImage = OUTFIT_GALLERY_MALE[variantIndex];
-
-        try {
-          localStorage.setItem(storageKey, JSON.stringify({
-            dateKey: targetDateKey,
-            femaleImage,
-            maleImage,
-            variantIndex,
-            source: "gallery",
-            updatedAt: Date.now()
-          }));
-        } catch (storageErr) {
-          // 忽略本機儲存上限
-        }
-
-        applyOutfitImageToSlot("outfitImgFemale", femaleImage);
-        applyOutfitImageToSlot("outfitImgMale", maleImage);
-        if (force) {
-          showToast(`已切換今日穿搭風格（第 ${variantIndex + 1} / ${total} 套）`);
-        }
-        return { ok: true, cached: false, source: "gallery", variantIndex, dateKey: targetDateKey };
-      }
-
-      // 模式 B：已設定自建後端 Proxy 時，優先使用今日快取，否則連線後端即時代產
-      if (!force && cachedEntry && (cachedEntry.femaleImage || cachedEntry.maleImage)) {
-        applyOutfitImageToSlot("outfitImgFemale", cachedEntry.femaleImage || "");
-        applyOutfitImageToSlot("outfitImgMale", cachedEntry.maleImage || "");
-        return { ok: true, cached: true, source: "proxy", dateKey: targetDateKey };
-      }
-
-      if (isGeneratingOutfitImages) {
-        return { ok: false, reason: "busy", dateKey: targetDateKey };
-      }
-
-      isGeneratingOutfitImages = true;
-      setOutfitRegenButtonLoading(true);
-      try {
-        const sep = proxyUrl.includes("?") ? "&" : "?";
-        const reqUrl = `${proxyUrl}${sep}dateKey=${encodeURIComponent(targetDateKey)}&force=${force ? "1" : "0"}`;
-        const res = await fetch(reqUrl, { method: "GET", cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const femaleImage = data && typeof data.femaleImage === "string" ? data.femaleImage : "";
-        const maleImage = data && typeof data.maleImage === "string" ? data.maleImage : "";
-
-        if (!femaleImage && !maleImage) {
-          clearDailyOutfitImagesUI();
-          if (force) showToast("產圖服務未回傳圖片，已維持空白顯示");
-          return { ok: false, reason: "empty_response", dateKey: targetDateKey };
-        }
-
-        try {
-          localStorage.setItem(storageKey, JSON.stringify({
-            dateKey: targetDateKey,
-            femaleImage,
-            maleImage,
-            source: "proxy",
-            updatedAt: Date.now()
-          }));
-        } catch (storageErr) {
-          // 若當日圖片超出 localStorage 容量仍直接顯示於當前畫面
-        }
-
-        applyOutfitImageToSlot("outfitImgFemale", femaleImage);
-        applyOutfitImageToSlot("outfitImgMale", maleImage);
-        if (force) showToast("已更新今日穿搭圖片");
-        return { ok: true, cached: false, source: "proxy", dateKey: targetDateKey };
-      } catch (err) {
-        clearDailyOutfitImagesUI();
-        if (force) showToast("產圖連線失敗，人物區維持純白空白");
-        return { ok: false, reason: "fetch_error", dateKey: targetDateKey };
-      } finally {
-        isGeneratingOutfitImages = false;
-        setOutfitRegenButtonLoading(false);
-      }
-    };
-
-    function handleRegenerateDailyOutfit() {
-      if (!navigator.onLine) {
-        clearDailyOutfitImagesUI();
-        showToast("目前為離線狀態，連網後即可檢視穿搭圖");
-        return;
-      }
-      window.generateDailyOutfitImages({ dateKey: getLocalTodayDateKey(), force: true });
-    }
-
-    function toggleDailyOutfitPanel() {
-      const body = document.getElementById("dailyOutfitBody");
-      const btn = document.getElementById("outfitToggleBtn");
-      isDailyOutfitCollapsed = !isDailyOutfitCollapsed;
-      if (body) body.classList.toggle("hidden", isDailyOutfitCollapsed);
-      if (btn) btn.textContent = isDailyOutfitCollapsed ? "展開" : "收合";
-    }
-
-    function initDailyOutfitGuide() {
-      setOutfitRegenButtonLoading(false);
-      const todayKey = getLocalTodayDateKey();
-      const datePill = document.getElementById("dailyOutfitDatePill");
-      if (datePill) {
-        datePill.textContent = todayKey.replace(/-/g, "/");
-      }
-      renderDailyOutfitColorTiers(todayKey);
-      window.generateDailyOutfitImages({ dateKey: todayKey, force: false });
-    }
-
-    // =========================================================================
     // 10. 初始化啟動（確保剛開啟與返回快取時皆維持全空起始狀態）
     // =========================================================================
     function resetFormToBlankState() {
-      ["char1", "char2", "char3", "rocYearInput", "birthMonthInput", "birthDayInput", "yunTextInput"].forEach(id => {
+      ["char1", "char2", "char3", "rocYearInput", "yunTextInput"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
       });
-      const hEl = document.getElementById("birthHourSelect");
-      const lEl = document.getElementById("birthLeapInput");
-      const calEl = document.getElementById("calendarTypeInput");
-      const gEl = document.getElementById("genderInput");
-      if (hEl) hEl.value = "";
-      if (lEl) lEl.checked = false;
-      if (calEl) calEl.value = "solar";
-      if (gEl) gEl.value = "";
-      updateCalendarToggleUI("solar");
-      updateGenderToggleUI("");
-      if (typeof syncBirthHourDisplay === "function") {
-        syncBirthHourDisplay();
-      }
       setAllFifteenSlot5Values({});
       prevLastChar = "";
       activeRecordId = null;
-      if (window.XuChartViews) {
-        window.XuChartViews.resetInteractiveSelections();
-      }
       updateEditingRecordUI();
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       initIosInstallTip();
       initVerticalSlot5Boxes();
-      initDailyOutfitGuide();
       ["char1", "char2", "char3"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
@@ -5371,17 +3421,12 @@
           resetFormToBlankState();
           handleNameInput(false);
           recallYunFromLastChar(false);
-          window.generateDailyOutfitImages({ dateKey: getLocalTodayDateKey(), force: false });
         }
       });
 
-      // 連網恢復、離線切換、切出或切回前景時同步處理備份與每日穿搭圖狀態
+      // 連網恢復、切出或切回前景時自動單向靜默備份
       window.addEventListener("online", () => {
         scheduleCloudBackup(true);
-        window.generateDailyOutfitImages({ dateKey: getLocalTodayDateKey(), force: false });
-      });
-      window.addEventListener("offline", () => {
-        clearDailyOutfitImagesUI();
       });
       document.addEventListener("visibilitychange", () => {
         if (navigator.onLine) {
