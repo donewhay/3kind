@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "xu-name-pure-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "v1";
+const CACHE_NAME = CACHE_PREFIX + "v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -38,6 +38,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   // 跨網域請求（例如試算表、線上康熙字典）不快取、不攔截
   if (url.origin !== self.location.origin) return;
+
+  // version.json 永遠不快取，確保即時檢查更新
+  if (url.pathname.endsWith("/version.json")) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
 
   // 圖示等靜態圖片採快取優先（Cache-First）
   if (/\.(png|jpg|jpeg|svg|ico|webp)$/i.test(url.pathname)) {
